@@ -48,9 +48,12 @@ setup:
 	if [ ! -f .env ]; then cp .env.example .env; fi
 	bun install
 	rm -rf lib
-	mkdir -p lib/{openzeppelin,oz-upgradeable,aave-core-v3}
+	mkdir -p lib/{openzeppelin,oz-upgradeable,aave-core-v3,yieldnest-vault,uniswap-v3-periphery,uniswap-v3-core}
 	ln $(LN_FLAGS) $$(pwd)/$(NODE_MODULES)/solady lib/solady
 	ln $(LN_FLAGS) $$(pwd)/$(NODE_MODULES)/forge-std lib/forge-std
+	ln $(LN_FLAGS) $$(pwd)/$(NODE_MODULES)/yieldnest-vault lib/yieldnest-vault
+	ln $(LN_FLAGS) $$(pwd)/$(NODE_MODULES)/@uniswap/v3-periphery lib/uniswap-v3-periphery
+	ln $(LN_FLAGS) $$(pwd)/$(NODE_MODULES)/@uniswap/v3-core lib/uniswap-v3-core
 	ln $(LN_FLAGS) $$(pwd)/$(NODE_MODULES)/@openzeppelin/contracts lib/openzeppelin/src
 	ln $(LN_FLAGS) $$(pwd)/$(NODE_MODULES)/@openzeppelin/contracts-upgradeable lib/oz-upgradeable/src
 	ln $(LN_FLAGS) $$(pwd)/$(NODE_MODULES)/@aave/core-v3 lib/aave-core-v3
@@ -85,6 +88,26 @@ nuke: clean ## Removes build output and dependencies
 test: ## Runs tests
 	forge test -vvv
 .PHONY: test
+
+test-aave: ## Runs Aave V3 supply tests
+	forge test --match-contract AaveV3SupplyTest -vvv
+.PHONY: test-aave
+
+test-curve: ## Runs Curve swap tests
+	forge test --match-contract CurveSwapTest -vvv
+.PHONY: test-curve
+
+test-uniswap: ## Runs Uniswap V3 swap tests
+	forge test --match-contract UniswapV3SwapTest -vvv
+.PHONY: test-uniswap
+
+test-leverage: ## Runs leverage looping tests
+	forge test --match-contract LeverageLoopingTest -vvv
+.PHONY: test-leverage
+
+test-vault: ## Runs main vault tests
+	forge test --match-contract YieldNestLoopingVaultTest -vvv
+.PHONY: test-vault
 
 testv: ## Runs test with max verbosity
 	forge test -vvvv
@@ -133,6 +156,7 @@ kill-anvil: ## Kill an existing Anvil process running at $ANVIL_PORT
 strip_quotes = $(shell echo $(1) | sed -e 's/^["'\'']//; s/["'\'']$$//')
 VERIFY_FLAG := $(if $(findstring true,$(VERIFY_$(CONFIG))),--verify,)
 VERIFIER_FLAG := $(if $(findstring true,$(VERIFY_$(CONFIG))),$(call strip_quotes,$(VERIFIER_FLAG_$(CONFIG))),)
+VIA_IR_FLAG := $(if $(findstring true,$(VIA_IR)),--via-ir,)
 CHECK_UPGRADE := true
 
 ifeq ($(DEPLOY),deploy)
@@ -174,6 +198,7 @@ define run-deploy-script-key
 		$(BROADCAST_FLAG) \
 		$(VERIFY_FLAG) \
 		$(VERIFIER_FLAG) \
+		$(VIA_IR_FLAG) \
 		$(METADATA_FLAG) -vvvv
 endef
 
@@ -192,6 +217,7 @@ define run-deploy-script-account
 		$(BROADCAST_FLAG) \
 		$(VERIFY_FLAG) \
 		$(VERIFIER_FLAG) \
+		$(VIA_IR_FLAG) \
 		$(METADATA_FLAG) -vvvv
 endef
 
@@ -294,7 +320,7 @@ deploy-mocks: ## Deploys mock contracts for testing
 	make deploy DEPLOY_SCRIPT=DeployMocks.s.sol
 .PHONY: deploy-mocks
 
-deploy-vault: ## Deploys the vault and strategy contracts
+deploy-vault: ## Deploys the looping vault contracts
 	$(eval $(call set-deployment-name,vault))
-	make deploy DEPLOY_SCRIPT=DeployVault.s.sol
+	make deploy DEPLOY_SCRIPT=DeployLoopingVault.sol
 .PHONY: deploy-vault

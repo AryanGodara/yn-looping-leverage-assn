@@ -3,22 +3,21 @@ import type { Address, UnionToTuple, ObjectFromTuples, MapTuple } from "@happy.t
 
 
 const contractToAbi = ({
-  "AaveV3Strategy": [
+  "YieldNestLoopingVault": [
     {
       "type": "constructor",
       "inputs": [
         {
-          "name": "_vault",
-          "type": "address",
-          "internalType": "address"
-        },
-        {
-          "name": "_asset",
+          "name": "initialOwner",
           "type": "address",
           "internalType": "address"
         }
       ],
       "stateMutability": "nonpayable"
+    },
+    {
+      "type": "receive",
+      "stateMutability": "payable"
     },
     {
       "type": "function",
@@ -35,158 +34,98 @@ const contractToAbi = ({
     },
     {
       "type": "function",
-      "name": "ASSET",
+      "name": "ALLOCATOR_ROLE",
       "inputs": [],
       "outputs": [
         {
           "name": "",
-          "type": "address",
-          "internalType": "address"
+          "type": "bytes32",
+          "internalType": "bytes32"
         }
       ],
       "stateMutability": "view"
     },
     {
       "type": "function",
-      "name": "A_TOKEN",
+      "name": "ASSET_MANAGER_ROLE",
       "inputs": [],
       "outputs": [
         {
           "name": "",
-          "type": "address",
-          "internalType": "address"
+          "type": "bytes32",
+          "internalType": "bytes32"
         }
       ],
       "stateMutability": "view"
     },
     {
       "type": "function",
-      "name": "VAULT",
+      "name": "BUFFER_MANAGER_ROLE",
       "inputs": [],
       "outputs": [
         {
           "name": "",
-          "type": "address",
-          "internalType": "address"
+          "type": "bytes32",
+          "internalType": "bytes32"
         }
       ],
       "stateMutability": "view"
     },
     {
       "type": "function",
-      "name": "asset",
+      "name": "DEFAULT_ADMIN_ROLE",
       "inputs": [],
       "outputs": [
         {
           "name": "",
-          "type": "address",
-          "internalType": "address"
+          "type": "bytes32",
+          "internalType": "bytes32"
         }
       ],
       "stateMutability": "view"
     },
     {
       "type": "function",
-      "name": "deposit",
-      "inputs": [],
-      "outputs": [],
-      "stateMutability": "nonpayable"
-    },
-    {
-      "type": "function",
-      "name": "emergencyPaused",
+      "name": "DOMAIN_SEPARATOR",
       "inputs": [],
       "outputs": [
         {
           "name": "",
-          "type": "bool",
-          "internalType": "bool"
+          "type": "bytes32",
+          "internalType": "bytes32"
         }
       ],
       "stateMutability": "view"
     },
     {
       "type": "function",
-      "name": "emergencyWithdraw",
-      "inputs": [],
-      "outputs": [],
-      "stateMutability": "nonpayable"
-    },
-    {
-      "type": "function",
-      "name": "getCurrentApy",
+      "name": "EMERGENCY_ROLE",
       "inputs": [],
       "outputs": [
         {
           "name": "",
-          "type": "uint256",
-          "internalType": "uint256"
+          "type": "bytes32",
+          "internalType": "bytes32"
         }
       ],
       "stateMutability": "view"
     },
     {
       "type": "function",
-      "name": "getMetrics",
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "deposited",
-          "type": "uint256",
-          "internalType": "uint256"
-        },
-        {
-          "name": "withdrawn",
-          "type": "uint256",
-          "internalType": "uint256"
-        },
-        {
-          "name": "current",
-          "type": "uint256",
-          "internalType": "uint256"
-        }
-      ],
-      "stateMutability": "view"
-    },
-    {
-      "type": "function",
-      "name": "harvestAndReport",
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "totalAssets_",
-          "type": "uint256",
-          "internalType": "uint256"
-        },
-        {
-          "name": "profit",
-          "type": "uint256",
-          "internalType": "uint256"
-        },
-        {
-          "name": "loss",
-          "type": "uint256",
-          "internalType": "uint256"
-        }
-      ],
-      "stateMutability": "nonpayable"
-    },
-    {
-      "type": "function",
-      "name": "isAssetPaused",
+      "name": "FEE_MANAGER_ROLE",
       "inputs": [],
       "outputs": [
         {
           "name": "",
-          "type": "bool",
-          "internalType": "bool"
+          "type": "bytes32",
+          "internalType": "bytes32"
         }
       ],
       "stateMutability": "view"
     },
     {
       "type": "function",
-      "name": "lastReportedBalance",
+      "name": "MAX_LTV",
       "inputs": [],
       "outputs": [
         {
@@ -199,424 +138,189 @@ const contractToAbi = ({
     },
     {
       "type": "function",
-      "name": "maxSingleWithdraw",
+      "name": "PAUSER_ROLE",
       "inputs": [],
       "outputs": [
         {
           "name": "",
-          "type": "uint256",
-          "internalType": "uint256"
+          "type": "bytes32",
+          "internalType": "bytes32"
         }
       ],
       "stateMutability": "view"
     },
     {
       "type": "function",
-      "name": "migrate",
-      "inputs": [
-        {
-          "name": "_newVault",
-          "type": "address",
-          "internalType": "address"
-        }
-      ],
-      "outputs": [],
-      "stateMutability": "nonpayable"
-    },
-    {
-      "type": "function",
-      "name": "owner",
+      "name": "POOL_FEE",
       "inputs": [],
       "outputs": [
         {
           "name": "",
-          "type": "address",
-          "internalType": "address"
+          "type": "uint24",
+          "internalType": "uint24"
         }
       ],
       "stateMutability": "view"
     },
     {
       "type": "function",
-      "name": "recoverToken",
-      "inputs": [
-        {
-          "name": "token",
-          "type": "address",
-          "internalType": "address"
-        },
-        {
-          "name": "amount",
-          "type": "uint256",
-          "internalType": "uint256"
-        }
-      ],
-      "outputs": [],
-      "stateMutability": "nonpayable"
-    },
-    {
-      "type": "function",
-      "name": "renounceOwnership",
-      "inputs": [],
-      "outputs": [],
-      "stateMutability": "nonpayable"
-    },
-    {
-      "type": "function",
-      "name": "setMaxSingleWithdraw",
-      "inputs": [
-        {
-          "name": "_max",
-          "type": "uint256",
-          "internalType": "uint256"
-        }
-      ],
-      "outputs": [],
-      "stateMutability": "nonpayable"
-    },
-    {
-      "type": "function",
-      "name": "toggleEmergencyPause",
-      "inputs": [],
-      "outputs": [],
-      "stateMutability": "nonpayable"
-    },
-    {
-      "type": "function",
-      "name": "totalAssets",
+      "name": "PROCESSOR_MANAGER_ROLE",
       "inputs": [],
       "outputs": [
         {
           "name": "",
-          "type": "uint256",
-          "internalType": "uint256"
+          "type": "bytes32",
+          "internalType": "bytes32"
         }
       ],
       "stateMutability": "view"
     },
     {
       "type": "function",
-      "name": "totalDeposited",
+      "name": "PROCESSOR_ROLE",
       "inputs": [],
       "outputs": [
         {
           "name": "",
-          "type": "uint256",
-          "internalType": "uint256"
+          "type": "bytes32",
+          "internalType": "bytes32"
         }
       ],
       "stateMutability": "view"
     },
     {
       "type": "function",
-      "name": "totalWithdrawn",
+      "name": "PROVIDER_MANAGER_ROLE",
       "inputs": [],
       "outputs": [
         {
           "name": "",
-          "type": "uint256",
-          "internalType": "uint256"
+          "type": "bytes32",
+          "internalType": "bytes32"
         }
       ],
       "stateMutability": "view"
     },
     {
       "type": "function",
-      "name": "transferOwnership",
-      "inputs": [
-        {
-          "name": "newOwner",
-          "type": "address",
-          "internalType": "address"
-        }
-      ],
-      "outputs": [],
-      "stateMutability": "nonpayable"
-    },
-    {
-      "type": "function",
-      "name": "vault",
+      "name": "STRATEGY_MANAGER_ROLE",
       "inputs": [],
       "outputs": [
         {
           "name": "",
-          "type": "address",
-          "internalType": "address"
+          "type": "bytes32",
+          "internalType": "bytes32"
         }
       ],
       "stateMutability": "view"
     },
     {
       "type": "function",
-      "name": "withdraw",
-      "inputs": [
-        {
-          "name": "amount",
-          "type": "uint256",
-          "internalType": "uint256"
-        }
-      ],
+      "name": "UNISWAP_ROUTER",
+      "inputs": [],
       "outputs": [
         {
-          "name": "withdrawn",
-          "type": "uint256",
-          "internalType": "uint256"
-        }
-      ],
-      "stateMutability": "nonpayable"
-    },
-    {
-      "type": "event",
-      "name": "Deposited",
-      "inputs": [
-        {
-          "name": "amount",
-          "type": "uint256",
-          "indexed": false,
-          "internalType": "uint256"
-        }
-      ],
-      "anonymous": false
-    },
-    {
-      "type": "event",
-      "name": "EmergencyPauseToggled",
-      "inputs": [
-        {
-          "name": "paused",
-          "type": "bool",
-          "indexed": false,
-          "internalType": "bool"
-        }
-      ],
-      "anonymous": false
-    },
-    {
-      "type": "event",
-      "name": "EmergencyWithdrawal",
-      "inputs": [
-        {
-          "name": "amount",
-          "type": "uint256",
-          "indexed": false,
-          "internalType": "uint256"
-        }
-      ],
-      "anonymous": false
-    },
-    {
-      "type": "event",
-      "name": "HarvestReport",
-      "inputs": [
-        {
-          "name": "totalAssets",
-          "type": "uint256",
-          "indexed": false,
-          "internalType": "uint256"
-        },
-        {
-          "name": "profit",
-          "type": "uint256",
-          "indexed": false,
-          "internalType": "uint256"
-        },
-        {
-          "name": "loss",
-          "type": "uint256",
-          "indexed": false,
-          "internalType": "uint256"
-        }
-      ],
-      "anonymous": false
-    },
-    {
-      "type": "event",
-      "name": "MaxWithdrawUpdated",
-      "inputs": [
-        {
-          "name": "newMax",
-          "type": "uint256",
-          "indexed": false,
-          "internalType": "uint256"
-        }
-      ],
-      "anonymous": false
-    },
-    {
-      "type": "event",
-      "name": "OwnershipTransferred",
-      "inputs": [
-        {
-          "name": "previousOwner",
+          "name": "",
           "type": "address",
-          "indexed": true,
-          "internalType": "address"
-        },
-        {
-          "name": "newOwner",
-          "type": "address",
-          "indexed": true,
-          "internalType": "address"
+          "internalType": "contract ISwapRouter"
         }
       ],
-      "anonymous": false
+      "stateMutability": "view"
     },
     {
-      "type": "event",
-      "name": "Withdrawn",
-      "inputs": [
+      "type": "function",
+      "name": "UNPAUSER_ROLE",
+      "inputs": [],
+      "outputs": [
         {
-          "name": "amount",
-          "type": "uint256",
-          "indexed": false,
-          "internalType": "uint256"
-        },
-        {
-          "name": "actualWithdrawn",
-          "type": "uint256",
-          "indexed": false,
-          "internalType": "uint256"
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
         }
       ],
-      "anonymous": false
+      "stateMutability": "view"
     },
     {
-      "type": "error",
-      "name": "OwnableInvalidOwner",
-      "inputs": [
+      "type": "function",
+      "name": "VAULT_VERSION",
+      "inputs": [],
+      "outputs": [
         {
-          "name": "owner",
-          "type": "address",
-          "internalType": "address"
+          "name": "",
+          "type": "string",
+          "internalType": "string"
         }
-      ]
+      ],
+      "stateMutability": "view"
     },
     {
-      "type": "error",
-      "name": "OwnableUnauthorizedAccount",
-      "inputs": [
+      "type": "function",
+      "name": "WETH",
+      "inputs": [],
+      "outputs": [
         {
-          "name": "account",
-          "type": "address",
-          "internalType": "address"
-        }
-      ]
-    },
-    {
-      "type": "error",
-      "name": "SafeERC20FailedOperation",
-      "inputs": [
-        {
-          "name": "token",
-          "type": "address",
-          "internalType": "address"
-        }
-      ]
-    },
-    {
-      "type": "error",
-      "name": "Strategy__EmergencyPaused",
-      "inputs": []
-    },
-    {
-      "type": "error",
-      "name": "Strategy__InvalidAsset",
-      "inputs": []
-    },
-    {
-      "type": "error",
-      "name": "Strategy__NotVault",
-      "inputs": []
-    },
-    {
-      "type": "error",
-      "name": "Strategy__WithdrawFailed",
-      "inputs": []
-    },
-    {
-      "type": "error",
-      "name": "Strategy__ZeroAddress",
-      "inputs": []
-    }
-  ],
-  "VaultCore": [
-    {
-      "type": "constructor",
-      "inputs": [
-        {
-          "name": "_asset",
+          "name": "",
           "type": "address",
           "internalType": "contract IERC20"
-        },
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "_feeOnRaw",
+      "inputs": [
         {
-          "name": "_name",
-          "type": "string",
-          "internalType": "string"
-        },
+          "name": "assets",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
         {
-          "name": "_symbol",
-          "type": "string",
-          "internalType": "string"
-        },
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "_feeOnTotal",
+      "inputs": [
         {
-          "name": "_owner",
+          "name": "assets",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "addAsset",
+      "inputs": [
+        {
+          "name": "asset_",
           "type": "address",
           "internalType": "address"
+        },
+        {
+          "name": "active_",
+          "type": "bool",
+          "internalType": "bool"
         }
       ],
+      "outputs": [],
       "stateMutability": "nonpayable"
-    },
-    {
-      "type": "function",
-      "name": "MAX_BPS",
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "",
-          "type": "uint256",
-          "internalType": "uint256"
-        }
-      ],
-      "stateMutability": "view"
-    },
-    {
-      "type": "function",
-      "name": "MAX_MANAGEMENT_FEE",
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "",
-          "type": "uint256",
-          "internalType": "uint256"
-        }
-      ],
-      "stateMutability": "view"
-    },
-    {
-      "type": "function",
-      "name": "MAX_PERFORMANCE_FEE",
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "",
-          "type": "uint256",
-          "internalType": "uint256"
-        }
-      ],
-      "stateMutability": "view"
-    },
-    {
-      "type": "function",
-      "name": "STRATEGY_UPDATE_DELAY",
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "",
-          "type": "uint256",
-          "internalType": "uint256"
-        }
-      ],
-      "stateMutability": "view"
     },
     {
       "type": "function",
@@ -638,6 +342,19 @@ const contractToAbi = ({
           "name": "",
           "type": "uint256",
           "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "alwaysComputeTotalAssets",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
         }
       ],
       "stateMutability": "view"
@@ -700,17 +417,37 @@ const contractToAbi = ({
     },
     {
       "type": "function",
-      "name": "blockWithdrawals",
-      "inputs": [
-        {
-          "name": "",
-          "type": "uint256",
-          "internalType": "uint256"
-        }
-      ],
+      "name": "baseWithdrawalFee",
+      "inputs": [],
       "outputs": [
         {
           "name": "",
+          "type": "uint64",
+          "internalType": "uint64"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "buffer",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "computeTotalAssets",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "totalBaseBalance",
           "type": "uint256",
           "internalType": "uint256"
         }
@@ -729,7 +466,7 @@ const contractToAbi = ({
       ],
       "outputs": [
         {
-          "name": "",
+          "name": "assets",
           "type": "uint256",
           "internalType": "uint256"
         }
@@ -748,9 +485,22 @@ const contractToAbi = ({
       ],
       "outputs": [
         {
-          "name": "",
+          "name": "shares",
           "type": "uint256",
           "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "countNativeAsset",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
         }
       ],
       "stateMutability": "view"
@@ -767,6 +517,32 @@ const contractToAbi = ({
         }
       ],
       "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "defaultAssetIndex",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "deleteAsset",
+      "inputs": [
+        {
+          "name": "index",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
     },
     {
       "type": "function",
@@ -794,24 +570,145 @@ const contractToAbi = ({
     },
     {
       "type": "function",
-      "name": "emergencyPause",
+      "name": "depositAsset",
+      "inputs": [
+        {
+          "name": "asset_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "assets",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "receiver",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "eip712Domain",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "fields",
+          "type": "bytes1",
+          "internalType": "bytes1"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "internalType": "string"
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "internalType": "string"
+        },
+        {
+          "name": "chainId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "verifyingContract",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "salt",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "extensions",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "emergencyRebalance",
       "inputs": [],
       "outputs": [],
       "stateMutability": "nonpayable"
     },
     {
       "type": "function",
-      "name": "estimateInflationAttackCost",
+      "name": "getAsset",
       "inputs": [
         {
-          "name": "targetRatio",
-          "type": "uint256",
-          "internalType": "uint256"
+          "name": "asset_",
+          "type": "address",
+          "internalType": "address"
         }
       ],
       "outputs": [
         {
-          "name": "attackCost",
+          "name": "",
+          "type": "tuple",
+          "internalType": "struct IVault.AssetParams",
+          "components": [
+            {
+              "name": "index",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "active",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "decimals",
+              "type": "uint8",
+              "internalType": "uint8"
+            }
+          ]
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "getAssets",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address[]",
+          "internalType": "address[]"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "getAvailableAssets",
+      "inputs": [
+        {
+          "name": "asset_",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "availableAssets",
           "type": "uint256",
           "internalType": "uint256"
         }
@@ -820,11 +717,11 @@ const contractToAbi = ({
     },
     {
       "type": "function",
-      "name": "getSharePrice",
+      "name": "getHealthFactor",
       "inputs": [],
       "outputs": [
         {
-          "name": "price",
+          "name": "healthFactor",
           "type": "uint256",
           "internalType": "uint256"
         }
@@ -833,28 +730,120 @@ const contractToAbi = ({
     },
     {
       "type": "function",
-      "name": "harvest",
+      "name": "getPositionSummary",
       "inputs": [],
       "outputs": [
         {
-          "name": "profit",
+          "name": "collateral",
           "type": "uint256",
           "internalType": "uint256"
         },
         {
-          "name": "loss",
+          "name": "debt",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "healthFactor",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "netValue",
           "type": "uint256",
           "internalType": "uint256"
         }
       ],
-      "stateMutability": "nonpayable"
+      "stateMutability": "view"
     },
     {
       "type": "function",
-      "name": "initStrategy",
+      "name": "getProcessorRule",
       "inputs": [
         {
-          "name": "_strategy",
+          "name": "contractAddress",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "funcSig",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "tuple",
+          "internalType": "struct IVault.FunctionRule",
+          "components": [
+            {
+              "name": "isActive",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "paramRules",
+              "type": "tuple[]",
+              "internalType": "struct IVault.ParamRule[]",
+              "components": [
+                {
+                  "name": "paramType",
+                  "type": "uint8",
+                  "internalType": "enum IVault.ParamType"
+                },
+                {
+                  "name": "isArray",
+                  "type": "bool",
+                  "internalType": "bool"
+                },
+                {
+                  "name": "allowList",
+                  "type": "address[]",
+                  "internalType": "address[]"
+                }
+              ]
+            },
+            {
+              "name": "validator",
+              "type": "address",
+              "internalType": "contract IValidator"
+            }
+          ]
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "getRoleAdmin",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "grantRole",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
           "type": "address",
           "internalType": "address"
         }
@@ -864,11 +853,22 @@ const contractToAbi = ({
     },
     {
       "type": "function",
-      "name": "isBootstrapPhase",
-      "inputs": [],
+      "name": "hasRole",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
       "outputs": [
         {
-          "name": "isBootstrap",
+          "name": "",
           "type": "bool",
           "internalType": "bool"
         }
@@ -877,39 +877,84 @@ const contractToAbi = ({
     },
     {
       "type": "function",
-      "name": "lastHarvest",
+      "name": "initialize",
+      "inputs": [
+        {
+          "name": "admin",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "internalType": "string"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "internalType": "string"
+        },
+        {
+          "name": "decimals_",
+          "type": "uint8",
+          "internalType": "uint8"
+        },
+        {
+          "name": "baseWithdrawalFee_",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "countNativeAsset_",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "alwaysComputeTotalAssets_",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "defaultAssetIndex_",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "initialize",
+      "inputs": [
+        {
+          "name": "admin",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "internalType": "string"
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "internalType": "string"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "loopCount",
       "inputs": [],
       "outputs": [
         {
           "name": "",
           "type": "uint256",
           "internalType": "uint256"
-        }
-      ],
-      "stateMutability": "view"
-    },
-    {
-      "type": "function",
-      "name": "lastTotalAssets",
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "",
-          "type": "uint256",
-          "internalType": "uint256"
-        }
-      ],
-      "stateMutability": "view"
-    },
-    {
-      "type": "function",
-      "name": "managementFee",
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "",
-          "type": "uint128",
-          "internalType": "uint128"
         }
       ],
       "stateMutability": "view"
@@ -924,19 +969,6 @@ const contractToAbi = ({
           "internalType": "address"
         }
       ],
-      "outputs": [
-        {
-          "name": "",
-          "type": "uint256",
-          "internalType": "uint256"
-        }
-      ],
-      "stateMutability": "view"
-    },
-    {
-      "type": "function",
-      "name": "maxDeposit_",
-      "inputs": [],
       "outputs": [
         {
           "name": "",
@@ -1005,19 +1037,6 @@ const contractToAbi = ({
     },
     {
       "type": "function",
-      "name": "maxWithdrawPerBlock",
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "",
-          "type": "uint256",
-          "internalType": "uint256"
-        }
-      ],
-      "stateMutability": "view"
-    },
-    {
-      "type": "function",
       "name": "mint",
       "inputs": [
         {
@@ -1055,16 +1074,29 @@ const contractToAbi = ({
     },
     {
       "type": "function",
-      "name": "owner",
-      "inputs": [],
-      "outputs": [
+      "name": "nonces",
+      "inputs": [
         {
-          "name": "",
+          "name": "owner",
           "type": "address",
           "internalType": "address"
         }
       ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
       "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "pause",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
     },
     {
       "type": "function",
@@ -1081,29 +1113,46 @@ const contractToAbi = ({
     },
     {
       "type": "function",
-      "name": "pendingStrategy",
-      "inputs": [],
-      "outputs": [
+      "name": "permit",
+      "inputs": [
         {
-          "name": "",
+          "name": "owner",
           "type": "address",
-          "internalType": "contract IStrategy"
-        }
-      ],
-      "stateMutability": "view"
-    },
-    {
-      "type": "function",
-      "name": "performanceFee",
-      "inputs": [],
-      "outputs": [
+          "internalType": "address"
+        },
         {
-          "name": "",
-          "type": "uint128",
-          "internalType": "uint128"
+          "name": "spender",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "value",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "deadline",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "v",
+          "type": "uint8",
+          "internalType": "uint8"
+        },
+        {
+          "name": "r",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "s",
+          "type": "bytes32",
+          "internalType": "bytes32"
         }
       ],
-      "stateMutability": "view"
+      "outputs": [],
+      "stateMutability": "nonpayable"
     },
     {
       "type": "function",
@@ -1117,7 +1166,31 @@ const contractToAbi = ({
       ],
       "outputs": [
         {
-          "name": "",
+          "name": "shares",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "previewDepositAsset",
+      "inputs": [
+        {
+          "name": "asset_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "assets",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shares",
           "type": "uint256",
           "internalType": "uint256"
         }
@@ -1136,7 +1209,7 @@ const contractToAbi = ({
       ],
       "outputs": [
         {
-          "name": "",
+          "name": "assets",
           "type": "uint256",
           "internalType": "uint256"
         }
@@ -1155,7 +1228,7 @@ const contractToAbi = ({
       ],
       "outputs": [
         {
-          "name": "",
+          "name": "assets",
           "type": "uint256",
           "internalType": "uint256"
         }
@@ -1174,7 +1247,7 @@ const contractToAbi = ({
       ],
       "outputs": [
         {
-          "name": "",
+          "name": "shares",
           "type": "uint256",
           "internalType": "uint256"
         }
@@ -1183,16 +1256,52 @@ const contractToAbi = ({
     },
     {
       "type": "function",
-      "name": "proposeStrategy",
+      "name": "processAccounting",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "processor",
       "inputs": [
         {
-          "name": "_newStrategy",
+          "name": "targets",
+          "type": "address[]",
+          "internalType": "address[]"
+        },
+        {
+          "name": "values",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "data",
+          "type": "bytes[]",
+          "internalType": "bytes[]"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "returnData",
+          "type": "bytes[]",
+          "internalType": "bytes[]"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "provider",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
           "type": "address",
           "internalType": "address"
         }
       ],
-      "outputs": [],
-      "stateMutability": "nonpayable"
+      "stateMutability": "view"
     },
     {
       "type": "function",
@@ -1225,35 +1334,15 @@ const contractToAbi = ({
     },
     {
       "type": "function",
-      "name": "renounceOwnership",
-      "inputs": [],
-      "outputs": [],
-      "stateMutability": "nonpayable"
-    },
-    {
-      "type": "function",
-      "name": "setFees",
+      "name": "renounceRole",
       "inputs": [
         {
-          "name": "_performanceFee",
-          "type": "uint128",
-          "internalType": "uint128"
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
         },
         {
-          "name": "_managementFee",
-          "type": "uint128",
-          "internalType": "uint128"
-        }
-      ],
-      "outputs": [],
-      "stateMutability": "nonpayable"
-    },
-    {
-      "type": "function",
-      "name": "setTreasury",
-      "inputs": [
-        {
-          "name": "_newTreasury",
+          "name": "callerConfirmation",
           "type": "address",
           "internalType": "address"
         }
@@ -1263,10 +1352,222 @@ const contractToAbi = ({
     },
     {
       "type": "function",
-      "name": "setWithdrawalLimit",
+      "name": "revokeRole",
       "inputs": [
         {
-          "name": "_newLimit",
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "setAlwaysComputeTotalAssets",
+      "inputs": [
+        {
+          "name": "alwaysComputeTotalAssets_",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "setAssetWithdrawable",
+      "inputs": [
+        {
+          "name": "asset_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "withdrawable_",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "setBaseWithdrawalFee",
+      "inputs": [
+        {
+          "name": "baseWithdrawalFee_",
+          "type": "uint64",
+          "internalType": "uint64"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "setBuffer",
+      "inputs": [
+        {
+          "name": "buffer_",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "setProcessorRule",
+      "inputs": [
+        {
+          "name": "target",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "functionSig",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        },
+        {
+          "name": "rule",
+          "type": "tuple",
+          "internalType": "struct IVault.FunctionRule",
+          "components": [
+            {
+              "name": "isActive",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "paramRules",
+              "type": "tuple[]",
+              "internalType": "struct IVault.ParamRule[]",
+              "components": [
+                {
+                  "name": "paramType",
+                  "type": "uint8",
+                  "internalType": "enum IVault.ParamType"
+                },
+                {
+                  "name": "isArray",
+                  "type": "bool",
+                  "internalType": "bool"
+                },
+                {
+                  "name": "allowList",
+                  "type": "address[]",
+                  "internalType": "address[]"
+                }
+              ]
+            },
+            {
+              "name": "validator",
+              "type": "address",
+              "internalType": "contract IValidator"
+            }
+          ]
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "setProcessorRules",
+      "inputs": [
+        {
+          "name": "target",
+          "type": "address[]",
+          "internalType": "address[]"
+        },
+        {
+          "name": "functionSig",
+          "type": "bytes4[]",
+          "internalType": "bytes4[]"
+        },
+        {
+          "name": "rule",
+          "type": "tuple[]",
+          "internalType": "struct IVault.FunctionRule[]",
+          "components": [
+            {
+              "name": "isActive",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "paramRules",
+              "type": "tuple[]",
+              "internalType": "struct IVault.ParamRule[]",
+              "components": [
+                {
+                  "name": "paramType",
+                  "type": "uint8",
+                  "internalType": "enum IVault.ParamType"
+                },
+                {
+                  "name": "isArray",
+                  "type": "bool",
+                  "internalType": "bool"
+                },
+                {
+                  "name": "allowList",
+                  "type": "address[]",
+                  "internalType": "address[]"
+                }
+              ]
+            },
+            {
+              "name": "validator",
+              "type": "address",
+              "internalType": "contract IValidator"
+            }
+          ]
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "setProvider",
+      "inputs": [
+        {
+          "name": "provider_",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "setStrategyParameters",
+      "inputs": [
+        {
+          "name": "_targetLTV",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_loopCount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "_slippageTolerance",
           "type": "uint256",
           "internalType": "uint256"
         }
@@ -1276,26 +1577,50 @@ const contractToAbi = ({
     },
     {
       "type": "function",
-      "name": "strategy",
-      "inputs": [],
-      "outputs": [
+      "name": "setWithdrawalFeeExempted",
+      "inputs": [
         {
-          "name": "",
+          "name": "user_",
           "type": "address",
-          "internalType": "contract IStrategy"
+          "internalType": "address"
+        },
+        {
+          "name": "isExempted_",
+          "type": "bool",
+          "internalType": "bool"
         }
       ],
-      "stateMutability": "view"
+      "outputs": [],
+      "stateMutability": "nonpayable"
     },
     {
       "type": "function",
-      "name": "strategyUpdateTime",
+      "name": "slippageTolerance",
       "inputs": [],
       "outputs": [
         {
           "name": "",
           "type": "uint256",
           "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "supportsInterface",
+      "inputs": [
+        {
+          "name": "interfaceId",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
         }
       ],
       "stateMutability": "view"
@@ -1315,7 +1640,33 @@ const contractToAbi = ({
     },
     {
       "type": "function",
+      "name": "targetLTV",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
       "name": "totalAssets",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "totalBaseAssets",
       "inputs": [],
       "outputs": [
         {
@@ -1394,32 +1745,6 @@ const contractToAbi = ({
     },
     {
       "type": "function",
-      "name": "transferOwnership",
-      "inputs": [
-        {
-          "name": "newOwner",
-          "type": "address",
-          "internalType": "address"
-        }
-      ],
-      "outputs": [],
-      "stateMutability": "nonpayable"
-    },
-    {
-      "type": "function",
-      "name": "treasury",
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "",
-          "type": "address",
-          "internalType": "address"
-        }
-      ],
-      "stateMutability": "view"
-    },
-    {
-      "type": "function",
       "name": "unpause",
       "inputs": [],
       "outputs": [],
@@ -1427,8 +1752,26 @@ const contractToAbi = ({
     },
     {
       "type": "function",
-      "name": "updateStrategy",
-      "inputs": [],
+      "name": "updateAsset",
+      "inputs": [
+        {
+          "name": "index",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "fields",
+          "type": "tuple",
+          "internalType": "struct IVault.AssetUpdateFields",
+          "components": [
+            {
+              "name": "active",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ]
+        }
+      ],
       "outputs": [],
       "stateMutability": "nonpayable"
     },
@@ -1462,6 +1805,19 @@ const contractToAbi = ({
       "stateMutability": "nonpayable"
     },
     {
+      "type": "function",
+      "name": "wstETH",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IERC20"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
       "type": "event",
       "name": "Approval",
       "inputs": [
@@ -1482,6 +1838,25 @@ const contractToAbi = ({
           "type": "uint256",
           "indexed": false,
           "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "DeleteAsset",
+      "inputs": [
+        {
+          "name": "index",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "asset",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
         }
       ],
       "anonymous": false
@@ -1519,99 +1894,279 @@ const contractToAbi = ({
     },
     {
       "type": "event",
-      "name": "EmergencyShutdown",
+      "name": "DepositAsset",
       "inputs": [
         {
-          "name": "caller",
-          "type": "address",
-          "indexed": true,
-          "internalType": "address"
-        }
-      ],
-      "anonymous": false
-    },
-    {
-      "type": "event",
-      "name": "FeesUpdated",
-      "inputs": [
-        {
-          "name": "performanceFee",
-          "type": "uint256",
-          "indexed": false,
-          "internalType": "uint256"
-        },
-        {
-          "name": "managementFee",
-          "type": "uint256",
-          "indexed": false,
-          "internalType": "uint256"
-        }
-      ],
-      "anonymous": false
-    },
-    {
-      "type": "event",
-      "name": "HarvestCompleted",
-      "inputs": [
-        {
-          "name": "profit",
-          "type": "uint256",
-          "indexed": false,
-          "internalType": "uint256"
-        },
-        {
-          "name": "loss",
-          "type": "uint256",
-          "indexed": false,
-          "internalType": "uint256"
-        },
-        {
-          "name": "performanceFee",
-          "type": "uint256",
-          "indexed": false,
-          "internalType": "uint256"
-        }
-      ],
-      "anonymous": false
-    },
-    {
-      "type": "event",
-      "name": "OwnershipTransferred",
-      "inputs": [
-        {
-          "name": "previousOwner",
+          "name": "sender",
           "type": "address",
           "indexed": true,
           "internalType": "address"
         },
         {
-          "name": "newOwner",
+          "name": "receiver",
           "type": "address",
           "indexed": true,
           "internalType": "address"
+        },
+        {
+          "name": "asset",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "assets",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "baseAssets",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "shares",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
         }
       ],
       "anonymous": false
     },
     {
       "type": "event",
-      "name": "Paused",
+      "name": "EIP712DomainChanged",
+      "inputs": [],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "EmergencyDeleveraged",
       "inputs": [
+        {
+          "name": "collateralWithdrawn",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "debtRepaid",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "Initialized",
+      "inputs": [
+        {
+          "name": "version",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "LeverageExecuted",
+      "inputs": [
+        {
+          "name": "initialAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "finalCollateral",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "finalDebt",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "healthFactor",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "NativeDeposit",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "NewAsset",
+      "inputs": [
+        {
+          "name": "asset",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "decimals",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "index",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "Pause",
+      "inputs": [
+        {
+          "name": "paused",
+          "type": "bool",
+          "indexed": false,
+          "internalType": "bool"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "PositionUnwound",
+      "inputs": [
+        {
+          "name": "collateralWithdrawn",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "debtRepaid",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "healthFactor",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "ProcessAccounting",
+      "inputs": [
+        {
+          "name": "timestamp",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "totalAssets",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "ProcessSuccess",
+      "inputs": [
+        {
+          "name": "targets",
+          "type": "address[]",
+          "indexed": false,
+          "internalType": "address[]"
+        },
+        {
+          "name": "values",
+          "type": "uint256[]",
+          "indexed": false,
+          "internalType": "uint256[]"
+        },
+        {
+          "name": "data",
+          "type": "bytes[]",
+          "indexed": false,
+          "internalType": "bytes[]"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "RoleAdminChanged",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "previousAdminRole",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "newAdminRole",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "RoleGranted",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
         {
           "name": "account",
           "type": "address",
-          "indexed": false,
+          "indexed": true,
           "internalType": "address"
-        }
-      ],
-      "anonymous": false
-    },
-    {
-      "type": "event",
-      "name": "StrategyInitialized",
-      "inputs": [
+        },
         {
-          "name": "strategy",
+          "name": "sender",
           "type": "address",
           "indexed": true,
           "internalType": "address"
@@ -1621,38 +2176,186 @@ const contractToAbi = ({
     },
     {
       "type": "event",
-      "name": "StrategyProposed",
+      "name": "RoleRevoked",
       "inputs": [
         {
-          "name": "newStrategy",
+          "name": "role",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
           "type": "address",
           "indexed": true,
           "internalType": "address"
         },
         {
-          "name": "activationTime",
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "SetAlwaysComputeTotalAssets",
+      "inputs": [
+        {
+          "name": "alwaysComputeTotalAssets",
+          "type": "bool",
+          "indexed": false,
+          "internalType": "bool"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "SetBaseWithdrawalFee",
+      "inputs": [
+        {
+          "name": "oldFee",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        },
+        {
+          "name": "newFee",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "SetBuffer",
+      "inputs": [
+        {
+          "name": "buffer",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "SetProcessorRule",
+      "inputs": [
+        {
+          "name": "target",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "bytes4",
+          "indexed": false,
+          "internalType": "bytes4"
+        },
+        {
+          "name": "",
+          "type": "tuple",
+          "indexed": false,
+          "internalType": "struct IVault.FunctionRule",
+          "components": [
+            {
+              "name": "isActive",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "paramRules",
+              "type": "tuple[]",
+              "internalType": "struct IVault.ParamRule[]",
+              "components": [
+                {
+                  "name": "paramType",
+                  "type": "uint8",
+                  "internalType": "enum IVault.ParamType"
+                },
+                {
+                  "name": "isArray",
+                  "type": "bool",
+                  "internalType": "bool"
+                },
+                {
+                  "name": "allowList",
+                  "type": "address[]",
+                  "internalType": "address[]"
+                }
+              ]
+            },
+            {
+              "name": "validator",
+              "type": "address",
+              "internalType": "contract IValidator"
+            }
+          ]
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "SetProvider",
+      "inputs": [
+        {
+          "name": "provider",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "SetWithdrawalFeeExempted",
+      "inputs": [
+        {
+          "name": "user",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "isExempted",
+          "type": "bool",
+          "indexed": false,
+          "internalType": "bool"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "StrategyParametersUpdated",
+      "inputs": [
+        {
+          "name": "targetLTV",
           "type": "uint256",
           "indexed": false,
           "internalType": "uint256"
-        }
-      ],
-      "anonymous": false
-    },
-    {
-      "type": "event",
-      "name": "StrategyUpdated",
-      "inputs": [
-        {
-          "name": "oldStrategy",
-          "type": "address",
-          "indexed": true,
-          "internalType": "address"
         },
         {
-          "name": "newStrategy",
-          "type": "address",
-          "indexed": true,
-          "internalType": "address"
+          "name": "loopCount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "slippageTolerance",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
         }
       ],
       "anonymous": false
@@ -1684,13 +2387,32 @@ const contractToAbi = ({
     },
     {
       "type": "event",
-      "name": "Unpaused",
+      "name": "UpdateAsset",
       "inputs": [
         {
-          "name": "account",
+          "name": "index",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "asset",
           "type": "address",
-          "indexed": false,
+          "indexed": true,
           "internalType": "address"
+        },
+        {
+          "name": "fields",
+          "type": "tuple",
+          "indexed": false,
+          "internalType": "struct IVault.AssetUpdateFields",
+          "components": [
+            {
+              "name": "active",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ]
         }
       ],
       "anonymous": false
@@ -1731,6 +2453,101 @@ const contractToAbi = ({
         }
       ],
       "anonymous": false
+    },
+    {
+      "type": "error",
+      "name": "AccessControlBadConfirmation",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "AccessControlUnauthorizedAccount",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "neededRole",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "AssetNotActive",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "AssetNotEmpty",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "BaseAsset",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "BufferNotSet",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "DefaultAsset",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "DepositFailed",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "DuplicateAsset",
+      "inputs": [
+        {
+          "name": "asset",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "ECDSAInvalidSignature",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "ECDSAInvalidSignatureLength",
+      "inputs": [
+        {
+          "name": "length",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "ECDSAInvalidSignatureS",
+      "inputs": [
+        {
+          "name": "s",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ]
     },
     {
       "type": "error",
@@ -1820,20 +2637,10 @@ const contractToAbi = ({
     },
     {
       "type": "error",
-      "name": "ERC4626ExceededMaxDeposit",
+      "name": "ERC2612ExpiredSignature",
       "inputs": [
         {
-          "name": "receiver",
-          "type": "address",
-          "internalType": "address"
-        },
-        {
-          "name": "assets",
-          "type": "uint256",
-          "internalType": "uint256"
-        },
-        {
-          "name": "max",
+          "name": "deadline",
           "type": "uint256",
           "internalType": "uint256"
         }
@@ -1841,62 +2648,36 @@ const contractToAbi = ({
     },
     {
       "type": "error",
-      "name": "ERC4626ExceededMaxMint",
+      "name": "ERC2612InvalidSigner",
       "inputs": [
         {
-          "name": "receiver",
+          "name": "signer",
           "type": "address",
           "internalType": "address"
         },
-        {
-          "name": "shares",
-          "type": "uint256",
-          "internalType": "uint256"
-        },
-        {
-          "name": "max",
-          "type": "uint256",
-          "internalType": "uint256"
-        }
-      ]
-    },
-    {
-      "type": "error",
-      "name": "ERC4626ExceededMaxRedeem",
-      "inputs": [
         {
           "name": "owner",
           "type": "address",
           "internalType": "address"
-        },
-        {
-          "name": "shares",
-          "type": "uint256",
-          "internalType": "uint256"
-        },
-        {
-          "name": "max",
-          "type": "uint256",
-          "internalType": "uint256"
         }
       ]
     },
     {
       "type": "error",
-      "name": "ERC4626ExceededMaxWithdraw",
+      "name": "ExceededMaxDeposit",
       "inputs": [
         {
-          "name": "owner",
+          "name": "sender",
           "type": "address",
           "internalType": "address"
         },
         {
-          "name": "assets",
+          "name": "amount",
           "type": "uint256",
           "internalType": "uint256"
         },
         {
-          "name": "max",
+          "name": "maxAssets",
           "type": "uint256",
           "internalType": "uint256"
         }
@@ -1904,35 +2685,226 @@ const contractToAbi = ({
     },
     {
       "type": "error",
-      "name": "EnforcedPause",
+      "name": "ExceededMaxRedeem",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "ExceededMaxWithdraw",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "ExceedsMaxBasisPoints",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "HealthFactorTooLow",
+      "inputs": [
+        {
+          "name": "healthFactor",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "InsufficientLiquidity",
       "inputs": []
     },
     {
       "type": "error",
-      "name": "ExpectedPause",
-      "inputs": []
-    },
-    {
-      "type": "error",
-      "name": "OwnableInvalidOwner",
-      "inputs": [
-        {
-          "name": "owner",
-          "type": "address",
-          "internalType": "address"
-        }
-      ]
-    },
-    {
-      "type": "error",
-      "name": "OwnableUnauthorizedAccount",
+      "name": "InvalidAccountNonce",
       "inputs": [
         {
           "name": "account",
           "type": "address",
           "internalType": "address"
+        },
+        {
+          "name": "currentNonce",
+          "type": "uint256",
+          "internalType": "uint256"
         }
       ]
+    },
+    {
+      "type": "error",
+      "name": "InvalidArray",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidAsset",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "InvalidAssetDecimals",
+      "inputs": [
+        {
+          "name": "decimals",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "InvalidDecimals",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidDefaultAssetIndex",
+      "inputs": [
+        {
+          "name": "index",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "InvalidFunction",
+      "inputs": [
+        {
+          "name": "target",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "funcSig",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "InvalidInitialization",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidLeverageParameters",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidNativeAssetDecimals",
+      "inputs": [
+        {
+          "name": "decimals",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "InvalidString",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidTarget",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "NotInitializing",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "Paused",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "ProcessFailed",
+      "inputs": [
+        {
+          "name": "",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "ProcessInvalid",
+      "inputs": [
+        {
+          "name": "",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "ProviderNotSet",
+      "inputs": []
     },
     {
       "type": "error",
@@ -1952,37 +2924,27 @@ const contractToAbi = ({
     },
     {
       "type": "error",
-      "name": "VaultCore__ExceedsMaxDeposit",
+      "name": "SwapFailed",
       "inputs": []
     },
     {
       "type": "error",
-      "name": "VaultCore__ExceedsWithdrawalLimit",
+      "name": "Unpaused",
       "inputs": []
     },
     {
       "type": "error",
-      "name": "VaultCore__InvalidFee",
+      "name": "ZeroAddress",
       "inputs": []
     },
     {
       "type": "error",
-      "name": "VaultCore__NoStrategy",
+      "name": "ZeroAmount",
       "inputs": []
     },
     {
       "type": "error",
-      "name": "VaultCore__StrategyAlreadySet",
-      "inputs": []
-    },
-    {
-      "type": "error",
-      "name": "VaultCore__StrategyNotReady",
-      "inputs": []
-    },
-    {
-      "type": "error",
-      "name": "VaultCore__ZeroAddress",
+      "name": "ZeroRate",
       "inputs": []
     }
   ]
@@ -1990,13 +2952,11 @@ const contractToAbi = ({
 ) as const
 
 const aliasToContract = ({
-  "AaveV3Strategy": "AaveV3Strategy",
-  "VaultCore": "VaultCore"
+  "YieldNestLoopingVault": "YieldNestLoopingVault"
 }) as const
 
 export const deployment = ({
-  "AaveV3Strategy": "0x465d2f4BB1D5e93689BF2D0102575A5B1976Dd82",
-  "VaultCore": "0xA69350613BF4B07EF9bb8a104B4Fdb72d1a980cf"
+  "YieldNestLoopingVault": "0x70D4B93979e0a846955a9517F7046B9698a9949e"
 }) as const
 
 export type ContractToAbi = typeof contractToAbi

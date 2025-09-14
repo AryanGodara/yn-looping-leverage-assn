@@ -1,4 +1,3 @@
 {
-  "AaveV3Strategy": "AaveV3Strategy",
-  "VaultCore": "VaultCore"
+  "YieldNestLoopingVault": "YieldNestLoopingVault"
 }

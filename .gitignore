@@ -1,10 +1,10 @@
-lib
+# lib
 node_modules
 .vscode
-out/
+out
 cache
 
 .env
 .password.local
-.password.test
 .password.main
+.password.test

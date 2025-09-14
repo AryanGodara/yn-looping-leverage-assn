@@ -1,4 +1,4 @@
 {
-    "extends": "@happy.tech/configs/tsconfig.base.json",
+    "extends": "./tsconfig.base.json",
     "include": ["scripts", "deployments"]
 }
