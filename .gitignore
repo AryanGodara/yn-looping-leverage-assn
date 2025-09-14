@@ -1,0 +1,10 @@
+lib
+node_modules
+.vscode
+out/
+cache
+
+.env
+.password.local
+.password.test
+.password.main
